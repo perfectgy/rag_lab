@@ -1,0 +1,444 @@
+[
+  {
+    "question": "可通过哪个界面设置内后视镜自动防眩目功能的开启或关闭？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:104:0001:ebe233fbd79d"
+    ],
+    "gold_page": 104,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q001"
+  },
+  {
+    "question": "开车的时候想伸手调一下车内那面小镜子，可以吗？为什么？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:104:0001:ebe233fbd79d"
+    ],
+    "gold_page": 104,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q002"
+  },
+  {
+    "question": "前车门把手上有积雪或结冰时，会影响哪个功能？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:59:0001:4de3d8f9c11a"
+    ],
+    "gold_page": 59,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "若前车门把手上有积雪或结冰时，会影响被动解 / 闭锁功能",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q004"
+  },
+  {
+    "question": "下雨天或者洗车的时候，我手机带在身上靠近车，车门会不会自己就开了？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:59:0001:4de3d8f9c11a"
+    ],
+    "gold_page": 59,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q005"
+  },
+  {
+    "question": "靠近车辆时车门没有立即自动解锁，是不是手机蓝牙性能差异导致的故障？遇到这种情况该怎么办？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:59:0001:4de3d8f9c11a"
+    ],
+    "gold_page": 59,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q006"
+  },
+  {
+    "question": "仪表板扬声器无法打开时，首先应做什么？若重新触发后仍不能恢复正常工作，应如何处理？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:187:0002:4ccfd9d25dbd"
+    ],
+    "gold_page": 187,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q007"
+  },
+  {
+    "question": "车里的提示音老是因为有人坐下、离开而不停地开开关关，这正常吗？正常情况下一次用车它应该打开几次？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:187:0002:4ccfd9d25dbd"
+    ],
+    "gold_page": 187,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q008"
+  },
+  {
+    "question": "车辆正常使用时，扬声器因前排乘员离座而关闭、重新落座又打开，反复出现这种现象，是不是只要移除异物并重新触发一次关闭/打开动作就能恢复？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:187:0002:4ccfd9d25dbd"
+    ],
+    "gold_page": 187,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q009"
+  },
+  {
+    "question": "毫米波雷达传感器被泥浆覆盖导致相关功能无法发挥作用并进行仪表故障提示时，清洗脏物后功能能否恢复正常？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:328:0002:0c297f9ed416"
+    ],
+    "gold_page": 328,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "清洗脏物后功能即可恢复正常",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q010"
+  },
+  {
+    "question": "车头那个用来探测的雷达被大雪糊住了不好使，仪表还提示功能禁用了，我把雪清理干净之后能恢复正常吗？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:328:0002:0c297f9ed416"
+    ],
+    "gold_page": 328,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "清洗脏物后功能即可恢复正常",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q011"
+  },
+  {
+    "question": "仪表提示毫米波雷达相关功能受影响，但传感器并不脏也没被遮挡，车辆正好停在停车场里，可能是什么原因导致的？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:328:0002:0c297f9ed416"
+    ],
+    "gold_page": 328,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q012"
+  },
+  {
+    "question": "为什么不得使用额定电流值高于规定值的保险丝？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:399:0001:3c4cd490d7ad"
+    ],
+    "gold_page": 399,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q013"
+  },
+  {
+    "question": "车上负责电路保护的那个小零件坏了，手边暂时没有新的，能不能随手拿个金属小东西先顶替一下？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:399:0001:3c4cd490d7ad"
+    ],
+    "gold_page": 399,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "切不可用金属片、回形针等取代保险丝。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q014"
+  },
+  {
+    "question": "使用修补过的保险丝可能造成什么后果？（注意不要与额定电流过高导致部件损坏的情况混淆）",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:399:0001:3c4cd490d7ad"
+    ],
+    "gold_page": 399,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "使用不合适或修补过的保险丝会引发电路短路甚至火灾。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q015"
+  },
+  {
+    "question": "行李箱内禁止放置哪些物品？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:133:0000:9ce8c05ac64f"
+    ],
+    "gold_page": 133,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "禁止在行李箱内放置易碎品或易燃易爆危险品！",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q016"
+  },
+  {
+    "question": "后备箱空间不够用，怎么弄能多装点东西？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:133:0000:9ce8c05ac64f"
+    ],
+    "gold_page": 133,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "放倒后排座椅靠背，可增大行李箱容积。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q017"
+  },
+  {
+    "question": "拉起行李箱地毯后半部分的作用是什么？是不是用来增大行李箱容积的？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:133:0000:9ce8c05ac64f"
+    ],
+    "gold_page": 133,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "拉起行李箱地毯后半部分可在下方放置物品。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q018"
+  },
+  {
+    "question": "盲区监测预警系统在探测目标太小时，手册中列举了哪些例子？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:276:0002:73968fd6d9ef"
+    ],
+    "gold_page": 276,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "探测目标太小，如自行车、电动平衡车等。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q019"
+  },
+  {
+    "question": "下雨下雪、天气特别糟糕的时候，帮我留意旁边车道来车的那个提醒功能还管用吗？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:276:0002:73968fd6d9ef"
+    ],
+    "gold_page": 276,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "外界天气环境过于恶劣，如雨、雪等天气。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q020"
+  },
+  {
+    "question": "车辆在急转弯路段行驶时，盲区监测预警系统更可能出现的问题是误报警还是不工作？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:276:0002:73968fd6d9ef"
+    ],
+    "gold_page": 276,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "在急转弯、连续弯道或不平道路上行驶时。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q021"
+  },
+  {
+    "question": "哑光色漆面车辆上出现水痕等脏物时，建议使用什么方式清洗？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:360:0000:abfeea780a22"
+    ],
+    "gold_page": 360,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "水痕等：用弱酸性（柠檬酸）清洗。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q022"
+  },
+  {
+    "question": "我的车是哑光漆的，车身上沾了鸟屎和虫子尸体，用水冲不掉，该怎么处理？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:360:0000:abfeea780a22"
+    ],
+    "gold_page": 360,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "鸟粪、虫子、油污：用中性清洗剂清洗。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q023"
+  },
+  {
+    "question": "哑光色车漆上出现了毛刷痕或爪痕，可以通过抛光膏处理或只修复受损部位吗？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:360:0000:abfeea780a22"
+    ],
+    "gold_page": 360,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "如果想弄好毛刷痕、爪痕、脚印等，需要对整体进行重新喷涂。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q024"
+  },
+  {
+    "question": "新车（制动器未磨合）踩下制动踏板时听见制动器发出吱吱声或尖叫声，是否代表制动系统有故障？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:206:0002:9d79a0f52d25"
+    ],
+    "gold_page": 206,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q025"
+  },
+  {
+    "question": "刚买的新车一踩刹车就有吱吱的响声，是不是刹车坏了？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:206:0002:9d79a0f52d25"
+    ],
+    "gold_page": 206,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q026"
+  },
+  {
+    "question": "车辆停放时间过长导致制动摩擦片和制动盘锈蚀，初次使用时制动器有噪音产生，这需要当作制动系统故障来处理吗？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:206:0002:9d79a0f52d25"
+    ],
+    "gold_page": 206,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q027"
+  },
+  {
+    "question": "智能蓝牙儿童座椅的通讯功能仅适配哪款座椅？",
+    "type": "exact",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:39:0001:2d17b448b165"
+    ],
+    "gold_page": 39,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "智能蓝牙儿童座椅通讯功能仅适配惠尔顿智炫 -GAC 定制款。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q028"
+  },
+  {
+    "question": "小孩在安全座椅上把安全带松开了，车里会有什么提示吗？",
+    "type": "semantic",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:39:0001:2d17b448b165"
+    ],
+    "gold_page": 39,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "若松开安全带，中控屏将弹出文字提醒信息，",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q029"
+  },
+  {
+    "question": "中控屏弹出的儿童座椅安全带提醒信息，是不是显示几秒后就会自动消失？",
+    "type": "confusing",
+    "answerable": true,
+    "gold_chunk_ids": [
+      "向往S7_T68__用户手册_20260710.pdf:39:0001:2d17b448b165"
+    ],
+    "gold_page": 39,
+    "source": "向往S7_T68__用户手册_20260710.pdf",
+    "evidence_span": "并且一直存在。安全带系好后，弹窗消失。",
+    "needs_human_check": false,
+    "reviewed": true,
+    "id": "q030"
+  },
+  {
+    "question": "使用遥控泊车辅助或代客泊车功能时，车辆在停车场内发生剐蹭事故，保险理赔中如何划分驾驶员与车企的责任？此类事故是否会计入出险记录并影响次年保费？",
+    "type": "unanswerable",
+    "answerable": false,
+    "gold_chunk_ids": [],
+    "gold_page": null,
+    "source": null,
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q031"
+  },
+  {
+    "question": "开启NDA等智能驾驶辅助功能行驶中发生交通事故，车辆的EDR数据和辅助驾驶系统日志能否作为交警责任认定的证据？车主如何申请调取这些数据？",
+    "type": "unanswerable",
+    "answerable": false,
+    "gold_chunk_ids": [],
+    "gold_page": null,
+    "source": null,
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q032"
+  },
+  {
+    "question": "搭载智能驾驶辅助和车机互联功能的车辆进入二手车市场时，保值率应如何评估？原车主绑定的车机账号与软件订阅权益在车辆过户后能否转移给新车主？",
+    "type": "unanswerable",
+    "answerable": false,
+    "gold_chunk_ids": [],
+    "gold_page": null,
+    "source": null,
+    "evidence_span": "",
+    "needs_human_check": true,
+    "reviewed": true,
+    "id": "q033"
+  }
+]
