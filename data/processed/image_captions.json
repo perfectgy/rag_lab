@@ -1,0 +1,64 @@
+{
+  "2b9ef81d7c34": {
+    "caption": "",
+    "useful": false,
+    "kind": "decoration",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:41:50.167854+00:00",
+    "source": "manual",
+    "note": "manual: 蓝色提示三角图标，文字已表达提示等级"
+  },
+  "71f4ae098940": {
+    "caption": "",
+    "useful": false,
+    "kind": "decoration",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:41:50.167854+00:00",
+    "source": "manual",
+    "note": "manual: 橙色注意三角图标"
+  },
+  "c8ea9065ff46": {
+    "caption": "",
+    "useful": false,
+    "kind": "decoration",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:41:50.167854+00:00",
+    "source": "manual",
+    "note": "manual: 红色警告三角图标"
+  },
+  "9adddbed2bbb": {
+    "caption": "车辆外观部件位置图，带1-7序号标注：前大灯、发动机舱盖、外后视镜、车门把手、充电口盖、车轮轮胎、前保险杠下部部件",
+    "useful": true,
+    "kind": "part_location",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:41:57.790199+00:00"
+  },
+  "da62e8630d70": {
+    "caption": "车辆后部外观部件位置图：编号1-7分别指示高位制动灯、后风窗雨刮、摄像头、后组合尾灯、侧围油箱/充电口盖及后保险杠部件等位置。",
+    "useful": true,
+    "kind": "part_location",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:42:10.552251+00:00"
+  },
+  "7ee07497e9d3": {
+    "caption": "车辆前舱俯视图，用1-8编号标注各部件位置，包括冷却液膨胀罐、风窗玻璃清洗液罐、制动液罐等白色储液罐及右侧电气盒，用于指导油液检查与加注。",
+    "useful": true,
+    "kind": "part_location",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:42:20.301802+00:00"
+  },
+  "598d9c41ee24": {
+    "caption": "车内前部俯视部件位置图：编号标注方向盘、遮阳板、顶灯、内后视镜、中控屏、中央扶手区加油口/充电口开关面板（PULL1/2）、车门车窗控制及座椅调节按钮等位置",
+    "useful": true,
+    "kind": "part_location",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:42:35.483795+00:00"
+  },
+  "4b08bad8a844": {
+    "caption": "驾驶舱全景标注图：1方向盘、2仪表显示屏、3方向盘按键区、6方向盘下部，4与5为车门扶手及车窗控制区域，指示各部件在车内的位置。",
+    "useful": true,
+    "kind": "part_location",
+    "status": "ok",
+    "updated_at": "2026-12-23T07:42:42.034118+00:00"
+  }
+}

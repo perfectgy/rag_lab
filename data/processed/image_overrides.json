@@ -1,0 +1,23 @@
+{
+  "2b9ef81d7c34": {
+    "useful": false,
+    "caption": "",
+    "kind": "decoration",
+    "status": "ok",
+    "note": "manual: 蓝色提示三角图标，文字已表达提示等级"
+  },
+  "71f4ae098940": {
+    "useful": false,
+    "caption": "",
+    "kind": "decoration",
+    "status": "ok",
+    "note": "manual: 橙色注意三角图标"
+  },
+  "c8ea9065ff46": {
+    "useful": false,
+    "caption": "",
+    "kind": "decoration",
+    "status": "ok",
+    "note": "manual: 红色警告三角图标"
+  }
+}

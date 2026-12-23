@@ -5,9 +5,18 @@ from pathlib import Path
 
 from src.configs.config import settings
 from src.retrieval.bm25_retriever import bm25_search
-from src.retrieval.hybrid import hybrid_search
+from src.retrieval.hybrid import rrf_fuse
 from src.retrieval.rerank import llm_rerank
 from src.vectorstore.retriever import vector_search
+
+# 与 src/retrieval/hybrid.py 中 hybrid_search 默认值保持一致
+RRF_K = 20
+W_VEC = 0.4
+W_BM25 = 0.6
+POOL_K = 10
+TOP_K = 5
+
+METHOD_NAMES = ["vector", "bm25", "hybrid", "hybrid+rerank"]
 
 
 def load_questions(only_reviewed: bool = True) -> list[dict]:
@@ -30,7 +39,6 @@ def load_questions(only_reviewed: bool = True) -> list[dict]:
 
 
 def is_hit(hits: list[dict], item: dict) -> bool:
-    """优先用 gold_chunk_ids；没有则用 gold_page/keywords 回退。"""
     if not hits:
         return False
 
@@ -72,18 +80,12 @@ def is_refusal(answer: str) -> bool:
     keywords = (
         "未找到", "没有找到", "未提及", "未说明", "没有相关内容",
         "手册中未", "无法回答", "无法确定", "没有足够信息", "不包含",
+        "未涉及", "无法从手册", "资料未涉及", "无法确认",
     )
     return any(k in text for k in keywords)
 
 
-def evaluate_recall(questions: list[dict]) -> dict:
-    methods = {
-        "vector": lambda q: vector_search(q, top_k=5),
-        "bm25": lambda q: bm25_search(q, top_k=5),
-        "hybrid": lambda q: hybrid_search(q, top_k=5),
-        "hybrid+rerank": lambda q: llm_rerank(q, hybrid_search(q, top_k=10), top_n=5)[:5],
-    }
-
+def evaluate_recall(questions: list[dict], skip_rerank: bool = False) -> dict:
     stats = {
         name: {
             "recall5_sum": 0.0,
@@ -92,30 +94,45 @@ def evaluate_recall(questions: list[dict]) -> dict:
             "count": 0,
             "by_type": defaultdict(lambda: {"n": 0, "recall5": 0.0, "top1": 0.0, "mrr": 0.0}),
         }
-        for name in methods
+        for name in METHOD_NAMES
     }
 
     answerable = [q for q in questions if q.get("answerable", True)]
     print(f"[eval] answerable={len(answerable)}")
+    print(
+        f"[eval] pool={POOL_K} top={TOP_K} rrf_k={RRF_K} "
+        f"w_vec={W_VEC} w_bm25={W_BM25} skip_rerank={skip_rerank}"
+    )
 
-    for item in answerable:
+    for idx, item in enumerate(answerable, start=1):
         q = item["question"]
         qtype = item.get("type", "unknown")
+        print(f"[eval] {idx}/{len(answerable)} type={qtype} q={q[:50]}")
 
-        # 避免重复调用：先算一次 vector/bm25/hybrid
-        vec_hits = vector_search(q, top_k=5)
-        bm25_hits = bm25_search(q, top_k=5)
-        hybrid_hits = hybrid_search(q, top_k=10)
+        vec_pool = vector_search(q, top_k=POOL_K)
+        bm25_pool = bm25_search(q, top_k=POOL_K)
+        rrf_pool = rrf_fuse(
+            [vec_pool, bm25_pool],
+            k=RRF_K,
+            top_k=POOL_K,
+            weights=[W_VEC, W_BM25],
+        )
 
         results = {
-            "vector": vec_hits[:5],
-            "bm25": bm25_hits[:5],
-            "hybrid": hybrid_hits[:5],
-            "hybrid+rerank": llm_rerank(q, hybrid_hits, top_n=5)[:5],
+            "vector": vec_pool[:TOP_K],
+            "bm25": bm25_pool[:TOP_K],
+            "hybrid": rrf_pool[:TOP_K],
         }
 
+        if skip_rerank:
+            results["hybrid+rerank"] = results["hybrid"]
+        else:
+            results["hybrid+rerank"] = llm_rerank(
+                q, rrf_pool, top_n=TOP_K
+            )[:TOP_K]
+
         for name, hits in results.items():
-            r5 = recall_at_k(hits, item, 5)
+            r5 = recall_at_k(hits, item, TOP_K)
             t1 = top1_hit(hits, item)
             rr = mrr(hits, item)
 
@@ -159,18 +176,26 @@ def evaluate_refusal(questions: list[dict]) -> dict:
     if not unans:
         return {"count": 0, "refusal_rate": None, "details": []}
 
-    print(f"[eval] unanswerable={len(unans)}，调用 rag_answer 测拒答（会消耗 LLM）...")
+    print(
+        f"[eval] unanswerable={len(unans)}，调用 rag_answer 测拒答（会消耗 LLM）。"
+        "注意：当前 is_refusal 是关键词粗筛，混合题应人工复核。"
+    )
+
     details = []
     ok = 0
-    for item in unans:
-        res = rag_answer(item["question"])
-        refused = is_refusal(res.get("answer", ""))
+    for idx, item in enumerate(unans, start=1):
+        q = item["question"]
+        print(f"[eval] refusal {idx}/{len(unans)} q={q[:50]}")
+        res = rag_answer(q)
+        answer = res.get("answer") or ""
+        refused = is_refusal(answer)
         if refused:
             ok += 1
         details.append({
-            "question": item["question"],
+            "question": q,
             "refused": refused,
-            "answer_preview": (res.get("answer") or "")[:120],
+            "answer": answer,
+            "answer_preview": answer[:400],
         })
 
     return {
@@ -182,7 +207,10 @@ def evaluate_refusal(questions: list[dict]) -> dict:
 
 def print_summary(summary: dict):
     print("\n=== Recall / Top1 / MRR（answerable）===")
-    for name, s in summary.items():
+    for name in METHOD_NAMES:
+        if name not in summary:
+            continue
+        s = summary[name]
         print(
             f"{name:15s} Recall@5={s['Recall@5']:.3f} "
             f"Top1={s['Top1']:.3f} MRR={s['MRR']:.3f} n={s['count']}"
@@ -190,14 +218,28 @@ def print_summary(summary: dict):
         for t, v in sorted(s["by_type"].items()):
             print(
                 f"    [{t:12s}] n={v['n']:2d} "
-                f"Recall@5={v['Recall@5']:.3f} Top1={v['Top1']:.3f} MRR={v['MRR']:.3f}"
+                f"Recall@5={v['Recall@5']:.3f} "
+                f"Top1={v['Top1']:.3f} MRR={v['MRR']:.3f}"
             )
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--include-unreviewed", action="store_true")
-    parser.add_argument("--with-refusal", action="store_true", help="调用 rag_answer 测无答案拒答，会消耗 LLM")
+    parser.add_argument(
+        "--include-unreviewed",
+        action="store_true",
+        help="包含 reviewed=false 的候选问题",
+    )
+    parser.add_argument(
+        "--skip-rerank",
+        action="store_true",
+        help="跳过 LLM rerank，只用 hybrid 结果，节省 token",
+    )
+    parser.add_argument(
+        "--with-refusal",
+        action="store_true",
+        help="调用 rag_answer 测无答案拒答，会消耗 LLM",
+    )
     args = parser.parse_args()
 
     questions = load_questions(only_reviewed=not args.include_unreviewed)
@@ -205,24 +247,43 @@ def main():
         print("没有可评测的问题。请先人工审核 questions.json 并把 reviewed 改为 true。")
         return
 
-    summary = evaluate_recall(questions)
+    summary = evaluate_recall(questions, skip_rerank=args.skip_rerank)
     print_summary(summary)
+
+    report = {
+        "meta": {
+            "pool_k": POOL_K,
+            "top_k": TOP_K,
+            "rrf_k": RRF_K,
+            "w_vec": W_VEC,
+            "w_bm25": W_BM25,
+            "skip_rerank": args.skip_rerank,
+        },
+        "recall": summary,
+    }
 
     if args.with_refusal:
         refusal = evaluate_refusal(questions)
-        print("\n=== 无答案拒答 ===")
+        print("\n=== 无答案拒答（关键词粗筛）===")
         if refusal["count"] == 0:
             print("没有 unanswerable 样本。")
         else:
-            print(f"count={refusal['count']} refusal_rate={refusal['refusal_rate']:.3f}")
+            print(
+                f"count={refusal['count']} "
+                f"refusal_rate={refusal['refusal_rate']:.3f}"
+            )
             for d in refusal["details"]:
-                print(f"- refused={d['refused']} | {d['question']} | {d['answer_preview']}")
+                print("-" * 60)
+                print(f"refused={d['refused']}")
+                print(f"Q: {d['question']}")
+                print(f"A: {d['answer_preview']}...")
+        report["refusal"] = refusal
 
     out_dir = Path(settings.DATA_PROCESSED_DIR).parent / "eval"
     out_dir.mkdir(parents=True, exist_ok=True)
     report_path = out_dir / "eval_report.json"
     report_path.write_text(
-        json.dumps({"recall": summary}, ensure_ascii=False, indent=2),
+        json.dumps(report, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"\n报告已写入 {report_path}")

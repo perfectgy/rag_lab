@@ -1,40 +1,5 @@
 import hashlib
-import re
 
-
-def _split_lines(text: str) -> list[str]:
-    parts = re.split(r"\n{2,}", text)
-    if len(parts) > 1:
-        return [p.strip() for p in parts if p.strip()]
-
-    # PDF 抽取通常只有单换行，按行切
-    return [line.strip() for line in text.split("\n") if line.strip()]
-
-
-STRUCT_PREFIXES = ("提示：", "警告：", "注意：", "说明：", "备注：")
-
-NUMBERED_HEADING = re.compile(
-    r"^\s*(\d+(\.\d+)*|[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）)\s*\S+"
-)
-
-def _is_section_start(line: str, next_line: str = "") -> bool:
-    s = line.strip()
-    if not s:
-        return False
-    if s.startswith(STRUCT_PREFIXES):
-        return True
-    if NUMBERED_HEADING.match(s) and len(s) <= 40:
-        return True
-    # 短标题启发式：<=16 字、无句末标点、不是纯数字/页码、下一行较长
-    if (
-        len(s) <= 16
-        and not re.search(r"[。！？；，,.;:：]$", s)
-        and not re.fullmatch(r"[\d\s\-—]+", s)
-        and next_line
-        and len(next_line.strip()) >= 20
-    ):
-        return True
-    return False
 
 def _sliding_window(text: str, size: int, overlap: int) -> list[str]:
     chunks = []
@@ -55,56 +20,172 @@ def make_chunk_id(source: str, page, idx: int, text: str) -> str:
     return f"{source}:{page or 0}:{idx:04d}:{h}"
 
 
-def chunk_documents(docs: list[dict], chunk_size: int = 400, overlap: int = 60) -> list[dict]:
-    chunks = []
-    for doc in docs:
-        source = doc["source"]
-        page = doc.get("page")
-        text = doc["text"]
-        lines = _split_lines(text)
+def _make_chunk(
+    source,
+    page,
+    idx,
+    text,
+    section="",
+    block_type="text",
+    image_id="",
+    image_path="",
+    caption="",
+):
+    return {
+        "chunk_id": make_chunk_id(source, page, idx, text),
+        "source": source,
+        "page": page,
+        "text": text,
+        "section": section,
+        "block_type": block_type,
+        "image_id": image_id,
+        "image_path": image_path,
+        "caption": caption,
+    }
 
+
+def chunk_blocks(
+    blocks: list[dict],
+    chunk_size: int = 400,
+    overlap: int = 60,
+    include_pending_images: bool = False,
+) -> list[dict]:
+    chunks = []
+
+    buf = []
+    buf_len = 0
+    section = ""
+    idx = 0
+
+    current_source = None
+    current_page = None
+
+    def flush():
+        nonlocal buf, buf_len, idx
+        if not buf:
+            return
+        merged = "\n".join(buf).strip()
+        if merged:
+            chunks.append(_make_chunk(
+                source=current_source,
+                page=current_page,
+                idx=idx,
+                text=merged,
+                section=section,
+                block_type="text",
+            ))
+            idx += 1
         buf = []
         buf_len = 0
-        idx = 0
 
-        def flush():
-            nonlocal buf, buf_len, idx
-            if not buf:
-                return
-            merged = "\n".join(buf).strip()
-            if merged:
-                chunks.append({
-                    "chunk_id": make_chunk_id(source, page, idx, merged),
-                    "source": source,
-                    "page": page,
-                    "text": merged,
-                })
-                idx += 1
-            buf = []
-            buf_len = 0
+    for b in blocks:
+        btype = b.get("type")
+        source = b.get("source")
+        page = b.get("page")
 
-        for i, line in enumerate(lines):
-            next_line = lines[i + 1] if i + 1 < len(lines) else ""
-            if _is_section_start(line, next_line) and buf:
-                flush()
+        if source != current_source or page != current_page:
+            flush()
+            current_source = source
+            current_page = page
+            idx = 0
+            section = ""
 
-            if len(line) > chunk_size:
-                flush()
-                for piece in _sliding_window(line, chunk_size, overlap):
-                    chunks.append({
-                        "chunk_id": make_chunk_id(source, page, idx, piece),
-                        "source": source,
-                        "page": page,
-                        "text": piece,
-                    })
-                    idx += 1
+        if btype == "heading":
+            flush()
+            section = (b.get("text") or "").strip()[:80]
+            buf = [b.get("text", "").strip()]
+            buf_len = len(buf[0])
+            continue
+
+        if btype == "table":
+            flush()
+            text = (b.get("text") or "").strip()
+            if section:
+                text = f"{section}\n{text}"
+            chunks.append(_make_chunk(
+                source=source,
+                page=page,
+                idx=idx,
+                text=text,
+                section=section,
+                block_type="table",
+            ))
+            idx += 1
+            continue
+
+        if btype == "image":
+            # 行内图占位已插入正文文本，不单独成 chunk
+            if b.get("inline"):
                 continue
 
-            if buf and buf_len + len(line) + 1 > chunk_size:
-                flush()
+            flush()
 
-            buf.append(line)
-            buf_len += len(line) + 1
+            status = b.get("caption_status", "pending")
+            useful = b.get("useful", True)
+            caption = (b.get("caption") or "").strip()
 
-        flush()
+            if status == "ok" and useful and caption:
+                chunks.append(_make_chunk(
+                    source=source,
+                    page=page,
+                    idx=idx,
+                    text=f"[图片] {caption}",
+                    section=section,
+                    block_type="image",
+                    image_id=b.get("image_id", ""),
+                    image_path=b.get("image_path", ""),
+                    caption=caption,
+                ))
+                idx += 1
+            elif include_pending_images:
+                chunks.append(_make_chunk(
+                    source=source,
+                    page=page,
+                    idx=idx,
+                    text=f"[图片] 第{page}页（描述待生成）",
+                    section=section,
+                    block_type="image",
+                    image_id=b.get("image_id", ""),
+                    image_path=b.get("image_path", ""),
+                    caption="",
+                ))
+                idx += 1
+            continue
+
+        text = (b.get("text") or "").strip()
+        if not text:
+            continue
+
+        if len(text) > chunk_size:
+            flush()
+            for piece in _sliding_window(text, chunk_size, overlap):
+                chunks.append(_make_chunk(
+                    source=source,
+                    page=page,
+                    idx=idx,
+                    text=piece,
+                    section=section,
+                    block_type="text",
+                ))
+                idx += 1
+            continue
+
+        if buf and buf_len + len(text) + 1 > chunk_size:
+            flush()
+        buf.append(text)
+        buf_len += len(text) + 1
+
+    flush()
     return chunks
+
+
+def chunk_documents(docs: list[dict], chunk_size: int = 400, overlap: int = 60) -> list[dict]:
+    blocks = []
+    for d in docs:
+        blocks.append({
+            "type": "text",
+            "text": d["text"],
+            "source": d["source"],
+            "page": d.get("page"),
+        })
+    return chunk_blocks(blocks, chunk_size=chunk_size, overlap=overlap)

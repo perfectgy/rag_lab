@@ -22,6 +22,9 @@ class Settings(BaseSettings):
 
     DATA_RAW_DIR: str = str(ROOT / "data" / "raw")
     DATA_PROCESSED_DIR: str = str(ROOT / "data" / "processed")
-
+    ENABLE_TABLE_EXTRACT: bool = True
+    VISION_MODEL: str = "GLM-5.3-Flash"
+    IMAGE_DIR: str = str(ROOT / "data" / "images")
+    IMAGE_CAPTIONS_PATH: str = str (ROOT / "data" / "processed")
 
 settings = Settings()
